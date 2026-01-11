@@ -1,0 +1,30 @@
+version: '3.8'
+
+services:
+  anythingllm:
+    image: mintplexlabs/anythingllm:master
+    container_name: anythingllm
+    ports:
+      - "3001:3001"
+    cap_add:
+      - SYS_ADMIN
+    environment:
+      - STORAGE_DIR=/app/server/storage
+      # Generate a random string 20+ characters for JWT_SECRET
+      - JWT_SECRET=${JWT_SECRET}
+      # Optional: Set password minimum character requirement
+      - PASSWORDMINCHAR=8
+      # LLM Provider - configure via UI or uncomment below
+      # - LLM_PROVIDER=openai
+      # - OPEN_AI_KEY=${OPENAI_API_KEY}
+      # - LLM_PROVIDER=anthropic  
+      # - ANTHROPIC_API_KEY=${ANTHROPIC_API_KEY}
+      # - LLM_PROVIDER=ollama
+      # - OLLAMA_BASE_PATH=http://host.docker.internal:11434
+    volumes:
+      - anythingllm_storage:/app/server/storage
+    restart: unless-stopped
+
+volumes:
+  anythingllm_storage:
+    driver: local
